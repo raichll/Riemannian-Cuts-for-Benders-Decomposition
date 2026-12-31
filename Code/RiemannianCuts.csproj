@@ -1,0 +1,134 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>DBD</AssemblyName>
+    <RootNamespace>DBD</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CplexBin Condition="'$(CplexBin)' == ''">$(CPLEX_BIN)</CplexBin>
+    <Profile Condition="'$(Profile)' == ''">NetExp_MIPLIB_RC</Profile>
+  </PropertyGroup>
+  <!-- The launcher supplies the recorded profile. Keep each build isolated. -->
+  <Choose>
+    <When Condition="'$(Profile)' == 'FLACP_Baselines'">
+      <PropertyGroup>
+        <StartupObject>DBD.VerificationRun</StartupObject>
+        <DefineConstants>$(DefineConstants);FLACP_Baselines;CHECK_EVERY_INTEGER;PROFILE_SEED</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'FLACP_C'">
+      <PropertyGroup>
+        <StartupObject>DBD.VerificationRun</StartupObject>
+        <DefineConstants>$(DefineConstants);FLACP_C;PROFILE_SEED</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'FLACP_Lp'">
+      <PropertyGroup>
+        <StartupObject>DBD.FlcapPaperRun</StartupObject>
+        <DefineConstants>$(DefineConstants);FLACP_Lp</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'FLACP_RC'">
+      <PropertyGroup>
+        <StartupObject>DBD.TuneRun</StartupObject>
+        <DefineConstants>$(DefineConstants);FLACP_RC</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'MIPLIB_Baselines'">
+      <PropertyGroup>
+        <StartupObject>DBD.NetexpBaselineRun</StartupObject>
+        <DefineConstants>$(DefineConstants);MIPLIB_Baselines;NETWORK;NETWORK_BASELINE;COMPACT_DIAGONAL;NETWORK_SEED;FULL_TRACE</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'MIPLIB_MIS'">
+      <PropertyGroup>
+        <StartupObject>DBD.NetexpBaselineRun</StartupObject>
+        <DefineConstants>$(DefineConstants);MIPLIB_MIS;NETWORK;NETWORK_BASELINE;COMPACT_DIAGONAL;NETWORK_SEED;FULL_TRACE</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'NDR_Baselines'">
+      <PropertyGroup>
+        <StartupObject>DBD.VerificationRun</StartupObject>
+        <DefineConstants>$(DefineConstants);NDR_Baselines;ASSIGNMENT_ORACLE;CHECK_EVERY_INTEGER;PROFILE_SEED</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'NDR_Lp_RC'">
+      <PropertyGroup>
+        <StartupObject>DBD.NdrRun</StartupObject>
+        <DefineConstants>$(DefineConstants);NDR_Lp_RC;FULL_TRACE</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'NetExp_Baselines'">
+      <PropertyGroup>
+        <StartupObject>DBD.NetexpBaselineRun</StartupObject>
+        <DefineConstants>$(DefineConstants);NetExp_Baselines;NETWORK;NETWORK_BASELINE;COMPACT_DIAGONAL;NETWORK_SEED;FULL_TRACE</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'NetExp_MIPLIB_Lp'">
+      <PropertyGroup>
+        <StartupObject>DBD.PublishedRun</StartupObject>
+        <DefineConstants>$(DefineConstants);NetExp_MIPLIB_Lp;NETWORK;FULL_TRACE</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'NetExp_MIPLIB_RC'">
+      <PropertyGroup>
+        <StartupObject>DBD.PublishedRun</StartupObject>
+        <DefineConstants>$(DefineConstants);NetExp_MIPLIB_RC;NETWORK;COMPACT_DIAGONAL;NETWORK_SEED;FULL_TRACE</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'NetExp_RC'">
+      <PropertyGroup>
+        <StartupObject>DBD.PublishedRun</StartupObject>
+        <DefineConstants>$(DefineConstants);NetExp_RC;NETWORK;NETWORK_SEED;FULL_TRACE</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'PMedian_Baselines'">
+      <PropertyGroup>
+        <StartupObject>DBD.OrlibRun</StartupObject>
+        <DefineConstants>$(DefineConstants);PMedian_Baselines;PMEDIAN;ASSIGNMENT_ORACLE;CHECK_EVERY_INTEGER;PROFILE_SEED</DefineConstants>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(Profile)' == 'PMedian_Lp_RC'">
+      <PropertyGroup>
+        <StartupObject>DBD.OrlibRun</StartupObject>
+        <DefineConstants>$(DefineConstants);PMedian_Lp_RC;PMEDIAN;ASSIGNMENT_ORACLE;CHECK_EVERY_INTEGER;PROFILE_SEED</DefineConstants>
+      </PropertyGroup>
+    </When>
+  </Choose>
+  <Target Name="CheckProfile" BeforeTargets="CoreCompile">
+    <Error Condition="'$(StartupObject)' == ''" Text="Unrecognized profile $(Profile). See Settings/runs.json." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="ILOG.Concert">
+      <HintPath>$(CplexBin)/ILOG.Concert.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.CPLEX">
+      <HintPath>$(CplexBin)/ILOG.CPLEX.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Support/BoundsTests.cs" Condition="'$(Profile)' == 'FLACP_Baselines' Or '$(Profile)' == 'NDR_Baselines' Or '$(StartupObject)' == 'DBD.FlcapPaperRun' Or '$(StartupObject)' == 'DBD.TuneRun' Or '$(StartupObject)' == 'DBD.NdrRun'" />
+    <Compile Include="Parameters.cs" />
+    <Compile Include="Instances/FacilitySettings.cs" Condition="'$(StartupObject)' == 'DBD.FlcapPaperRun' Or '$(StartupObject)' == 'DBD.TuneRun' Or '$(StartupObject)' == 'DBD.NetexpBaselineRun' Or '$(StartupObject)' == 'DBD.NdrRun' Or '$(StartupObject)' == 'DBD.PublishedRun'" />
+    <Compile Include="Support/Diagnostics.cs" />
+    <Compile Include="Instances/NDR.cs" Condition="'$(StartupObject)' == 'DBD.NdrRun'" />
+    <Compile Include="Instances/NetworkBaselines.cs" Condition="'$(StartupObject)' == 'DBD.NetexpBaselineRun'" />
+    <Compile Include="Instances/PMedian.cs" Condition="'$(StartupObject)' == 'DBD.OrlibRun'" />
+    <Compile Include="Instances/CutSettings.cs" Condition="'$(StartupObject)' == 'DBD.VerificationRun' Or '$(StartupObject)' == 'DBD.NetexpBaselineRun' Or '$(StartupObject)' == 'DBD.PublishedRun' Or '$(StartupObject)' == 'DBD.OrlibRun'" />
+    <Compile Include="Support/ProjectionBounds.cs" Condition="'$(Profile)' != 'FLACP_C'" />
+    <Compile Include="Instances/NetworkModels.cs" Condition="'$(StartupObject)' == 'DBD.NetexpBaselineRun' Or '$(StartupObject)' == 'DBD.PublishedRun'" />
+    <Compile Include="Instances/Assignment.cs" Condition="'$(Profile)' == 'NDR_Baselines' Or '$(StartupObject)' == 'DBD.OrlibRun'" />
+    <Compile Include="Support/Stopping.cs" />
+    <Compile Include="Support/Tools.cs" />
+    <Compile Include="Instances/FLACP.cs" Condition="'$(StartupObject)' == 'DBD.TuneRun'" />
+    <Compile Include="ClassicalCuts.cs" />
+    <Compile Include="Benders.cs" />
+    <Compile Include="DeepestCuts.cs" />
+    <Compile Include="Support/Subproblems.cs" />
+    <Compile Include="Separation.cs" />
+    <Compile Include="Main.cs" />
+    <Compile Include="RiemannianCuts.cs" />
+    <Compile Include="Instances/FacilityAndRoutingBaselines.cs" Condition="'$(StartupObject)' == 'DBD.VerificationRun'" />
+    <None Update="Settings/p-median/*.json" Condition="'$(Profile)' == 'PMedian_Baselines'" TargetPath="configurations/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

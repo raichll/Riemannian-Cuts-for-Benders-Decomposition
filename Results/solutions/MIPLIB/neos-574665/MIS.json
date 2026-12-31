@@ -1,0 +1,12 @@
+{
+  "Time": 3600.0105271,
+  "ValidationStatus": "NoIncumbent",
+  "HitTimeLimit": true,
+  "MasterObjectiveValue": 0,
+  "ValidationGap": 0,
+  "Y": null,
+  "E": null,
+  "Objective": null,
+  "Gap": 1,
+  "Bound": null
+}

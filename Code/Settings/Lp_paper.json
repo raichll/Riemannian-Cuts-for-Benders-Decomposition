@@ -1,0 +1,14 @@
+{
+  "id": "Lp_paper",
+  "method": "Lp",
+  "Scale": "Mean",
+  "ReSol": true,
+  "HMax": 5,
+  "CPBMax": 1,
+  "fractionalDepth": 5,
+  "WFS": 0.1,
+  "GCW": 0.1,
+  "TSKP": true,
+  "TSPOC": false,
+  "maxCond": 1000
+}

@@ -1,0 +1,14 @@
+{
+  "id": "RC_H12K12",
+  "method": "RNm-D",
+  "Scale": "Mean",
+  "ReSol": true,
+  "HMax": 12,
+  "CPBMax": 12,
+  "fractionalDepth": 5,
+  "WFS": 0.1,
+  "GCW": 0.1,
+  "TSKP": true,
+  "TSPOC": false,
+  "maxCond": 500
+}

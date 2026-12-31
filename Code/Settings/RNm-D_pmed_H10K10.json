@@ -1,0 +1,9 @@
+{
+  "id": "RNm-D_pmed_H10K10",
+  "method": "RNm-D",
+  "HMax": 10,
+  "CPBMax": 10,
+  "maxCond": 1000,
+  "profile": "pmedian_full_20261023",
+  "seed": 20260930
+}

@@ -1,0 +1,13 @@
+{
+  "id": "resol",
+  "Scale": "None",
+  "ReSol": true,
+  "HMax": 10,
+  "CPBMax": 10,
+  "fractionalDepth": 0,
+  "WFS": 1.0,
+  "GCW": 0.0,
+  "TSKP": false,
+  "TSPOC": true,
+  "maxCond": 100.0
+}
